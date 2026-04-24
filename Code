@@ -1,0 +1,39 @@
+# Import libraries
+import pandas as pd
+from sklearn.cluster import KMeans
+import matplotlib.pyplot as plt
+
+# Load dataset
+data = pd.read_csv("mall_customers.csv")
+
+# Select features
+X = data[['Annual_Income', 'Spending_Score']]
+
+# Train model
+k = 3  # number of clusters
+model = KMeans(n_clusters=k, random_state=42)
+model.fit(X)
+
+# Assign cluster labels
+data['Cluster'] = model.labels_
+
+# Print clustered data
+print("\nCustomer Clusters:\n")
+print(data[['CustomerID', 'Annual_Income', 'Spending_Score', 'Cluster']])
+
+# Plot clusters
+plt.scatter(X['Annual_Income'], X['Spending_Score'], c=model.labels_)
+plt.xlabel("Annual Income")
+plt.ylabel("Spending Score")
+plt.title("Customer Segmentation (K-Means)")
+plt.show()
+
+# User input prediction
+print("\nEnter new customer details:")
+income = float(input("Annual Income: "))
+score = float(input("Spending Score: "))
+
+new_customer = [[income, score]]
+cluster = model.predict(new_customer)
+
+print("This customer belongs to Cluster:", cluster[0])
